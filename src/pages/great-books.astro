@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import Bullet from '../components/Bullet.astro';
+import Email from '../components/Email.astro';
+import { course as c, link } from '../lib/site.js';
+const sections = [['overview', 'Overview'], ['materials', 'Brochure and reader'], ['timetable', 'Timetable'], ['books', 'Books'], ['diploma', 'Diploma'], ['faq', 'Questions'], ['apply', 'Apply']];
+let n = 0;
+---
+<Base title="The Great Books Course" description={`${c.pitch} ${c.facts[1][1]}, Manhattan.`}>
+  <Sign slot="header" title="The Great Books Course" text={c.title} bullet={{ letter: 'G', color: '#F07A1A', ink: '#111111', shape: 'diamond' }} />
+  <div class="course">
+    <nav class="stops" aria-label="On this page">{sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+
+    <section id="overview" class="featured">
+      <div class="express">
+        <span class="kicker"><Bullet letter="G" color="#111111" ink="#F07A1A" shape="diamond" size={34} />Now boarding</span>
+        <h2>{c.pitch}</h2>
+        {c.overview.map((p) => <p class="express-text">{p}</p>)}
+        <a class="button" href={c.apply}>{c.applyLabel} →</a>
+      </div>
+      <div class="board">
+        <h2>Departures</h2>
+        <dl>{c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section id="materials">
+      <h2 class="band">Brochure and reader</h2>
+      <ul class="materials">
+        {c.materials.map((m) => (
+          <li>
+            <img src={link(`/images/${m.image}`)} alt={m.alt} loading="lazy" />
+            <div><h3>{m.title}</h3><p>{m.text}</p><a class="button" href={link(m.href)}>{m.label}</a></div>
+          </li>
+        ))}
+      </ul>
+      <p class="after">{c.syllabus.text} <a href={c.syllabus.href}>{c.syllabus.label}</a></p>
+    </section>
+
+    <section>
+      <h2 class="band">Is this for you?</h2>
+      <div class="fit">
+        <div><h3>Probably, if…</h3><ul class="yes">{c.forYou.map((t) => <li>{t}</li>)}</ul></div>
+        <div><h3>Probably not, if…</h3><ul class="no">{c.notForYou.map((t) => <li>{t}</li>)}</ul></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="band">How each week works</h2>
+      <ol class="four">{c.week.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <p class="after">{c.weekNote}</p>
+    </section>
+
+    <section id="timetable">
+      <h2 class="band">Timetable</h2>
+      <ol class="timetable">
+        {c.schedule.map((s) => s.closed
+          ? <li class="closed"><time>{s.date}</time><i></i><p>{s.closed}</p></li>
+          : s.exam ? <li class="exam" style={`--c:${s.color}`}><time>{s.date}</time><i>★</i><div class="primary"><h3>{s.exam}</h3><p>{s.text}</p></div></li>
+          : <li style={`--c:${s.color}`}>
+              <time>{s.date}</time><i>{++n}</i>
+              <div class="primary"><h3>{s.theme}</h3><p><cite>{s.main}</cite><br />{s.by}, about {s.pages} pages</p>{s.note && <p><b class="tag">{s.note}</b></p>}</div>
+              <dl><div><dt>Micro-read</dt><dd>{s.extract}</dd></div><div><dt>Poems</dt><dd>{s.poems}</dd></div></dl>
+            </li>)}
+      </ol>
+    </section>
+
+    <section id="books">
+      <h2 class="band">Books to bring</h2>
+      <p class="before">{c.booksIntro} <a href={c.booksLink.href}>{c.booksLink.label}</a></p>
+      <ul class="books">
+        {c.books.map((b) => (
+          <li>
+            <div><h3>{b.title}{b.optional && <em>Optional</em>}</h3><p>{b.edition}<br />ISBN {b.isbn}</p></div>
+            <p class="shops">
+              <a href={b.amazon} aria-label={`${b.title} on Amazon`}>Amazon</a>
+              <a href={`https://bookshop.org/book/${b.isbn}`} aria-label={`${b.title} on Bookshop.org`}>Bookshop.org</a>
+              <a href={`https://www.barnesandnoble.com/s/${b.isbn}`} aria-label={`${b.title} at Barnes & Noble`}>Barnes &amp; Noble</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="after">{c.booksNote}</p>
+    </section>
+
+    <section id="diploma">
+      <h2 class="band">Earning your diploma</h2>
+      <p class="before">{c.diplomaIntro}</p>
+      <ol class="four">{c.diploma.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </section>
+
+    <section>
+      <h2 class="band">Your capstone</h2>
+      <p class="before">{c.capstoneIntro}</p>
+      <ul class="four">{c.capstone.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </section>
+
+    <section id="faq">
+      <h2 class="band">Questions</h2>
+      <div class="faq">{c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      <p class="after">Something else? Write to me at <Email />.</p>
+    </section>
+
+    <section id="apply" class="last-call">
+      <div><h2>Doors open January 19.</h2><p>Applications go through FractalU, an improvised college in New York City.</p></div>
+      <a class="button" href={c.apply}>{c.applyLabel} →</a>
+    </section>
+  </div>
+</Base>

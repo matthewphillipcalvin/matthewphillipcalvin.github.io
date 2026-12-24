@@ -1,0 +1,45 @@
+---
+import CarCard from './CarCard.astro';
+import { lines, slugify } from '../lib/site.js';
+// With a `color`, this is a single-line page: no filter buttons.
+const { items, color, heading = 'All lines · every stop' } = Astro.props;
+---
+<section class="lines" aria-labelledby="lines-heading">
+  <div class="lines-bar">
+    <h2 id="lines-heading" aria-live="polite">{heading}</h2>
+    {!color && <div class="tabs" role="group" aria-label="Choose a line">
+      <button type="button" class="all" data-key="All" data-heading="All lines · every stop" data-color="#111111" aria-pressed="true">All</button>
+      {Object.entries(lines).map(([k, l]) => (
+        <button type="button" data-key={k} data-heading={`${l.name} line`} data-color={l.color} aria-pressed="false" aria-label={`${l.name} line`} style={`background:${l.color};color:${l.ink}`}>{k}</button>
+      ))}
+    </div>}
+  </div>
+  <div class="strip-scroll">
+    <ol class="strip" id="strip" style={`--n:${items.length};${color ? `--line:${color}` : ''}`}>
+      {items.map((i) => (
+        <li data-line={i.line}><a href={`#stop-${slugify(i.stop ?? i.title)}`}><i style={`border-color:${lines[i.line].color}`}></i>{i.stop ?? i.title}</a></li>
+      ))}
+    </ol>
+  </div>
+  <ul class="cards">{items.map((item) => <CarCard item={item} />)}</ul>
+</section>
+<script is:inline>
+{
+  const root = document.querySelector('.lines');
+  const strip = root.querySelector('#strip');
+  const buttons = root.querySelectorAll('button');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.key;
+    let n = 0;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    root.querySelector('h2').textContent = b.dataset.heading;
+    root.querySelectorAll('[data-line]').forEach((el) => {
+      el.hidden = key !== 'All' && el.dataset.line !== key;
+      if (!el.hidden && el.parentNode === strip) n++;
+    });
+    strip.style.setProperty('--n', n || 1);
+    strip.style.setProperty('--line', b.dataset.color);
+    strip.parentNode.scrollLeft = 0;
+  }));
+}
+</script>

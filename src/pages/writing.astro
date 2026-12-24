@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import { site, lines, link } from '../lib/site.js';
+import { essays } from '../lib/essays.js';
+const l = lines.W;
+const day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Writing" description={site.pages.writing}>
+  <Sign slot="header" title="Writing" text={site.pages.writing} bullet={{ letter: 'W', color: l.color, ink: l.ink }} />
+  <p class="branch"><a href={link('/fiction')}>Transfer here for fiction →</a></p>
+  <ol class="route">
+    {essays.map((e) => (
+      <li>
+        <time datetime={e.date}>{day(e.date)}</time>
+        <a href={e.href}>
+          <h2>{e.title}</h2>
+          {e.summary && <p>{e.summary}</p>}
+          {e.excerpt && <blockquote>{e.excerpt}</blockquote>}
+          <b>{e.cta} →</b>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>

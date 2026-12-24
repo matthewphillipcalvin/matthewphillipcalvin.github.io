@@ -1,0 +1,34 @@
+---
+// Flat drawings for items that have no photograph yet.
+const { art = 'track', colors = ['#1D4FB5', '#111111'] } = Astro.props;
+const [a, b] = colors;
+const K = '#111111', C = '#F7F1DE', W = '#FFFFFF';
+const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const spines = (y, list) => { let x = 62; return list.map(([w, h, f]) => { const s = R(x, y - h, w, h, f) + R(x, y - h + 12, w, 5, 'rgba(17,17,17,.28)'); x += w + 3; return s; }).join(''); };
+const copy = (x, y, f) => R(x + 8, y + 8, 92, 138, 'rgba(17,17,17,.35)') + R(x, y, 92, 138, f) + R(x, y, 10, 138, 'rgba(17,17,17,.25)') + R(x + 24, y + 26, 54, 8, K) + R(x + 24, y + 42, 36, 8, K);
+const art_ = {
+  stack: () => [['#1D4FB5',96,210],['#F7F1DE',84,232],['#E4382F',104,200],['#12924A',90,226],['#111111',110,190],['#8A4FA8',98,206]]
+    .map(([f, x, w], i) => R(x, 216 - i * 31, w, 28, f) + R(x + 18, 216 - i * 31, 7, 28, 'rgba(255,255,255,.45)') + R(x + w - 34, 216 - i * 31, 7, 28, 'rgba(255,255,255,.45)')).join('') + R(56, 244, 288, 8, K),
+  shelf: () => R(46, 28, 308, 246, K) + R(56, 38, 288, 226, '#2A2A2A')
+    + spines(142, [[26,82,'#E4382F'],[18,70,C],[32,88,'#F6C500'],[22,76,'#8A4FA8'],[16,64,W],[30,84,'#F07A1A'],[24,72,'#1D4FB5'],[20,86,C],[28,68,'#12924A']])
+    + R(56, 142, 288, 10, K)
+    + spines(254, [[20,72,'#F6C500'],[30,86,'#1D4FB5'],[24,66,C],[18,80,'#E4382F'],[34,74,'#12924A'],[22,88,W],[26,70,'#F07A1A']]) + R(56, 254, 288, 10, K),
+  reader: () => `<g transform="rotate(-6 200 150)">` + R(134, 44, 156, 220, 'rgba(17,17,17,.35)') + R(122, 34, 156, 220, '#E4382F') + R(122, 34, 14, 220, 'rgba(17,17,17,.25)') + R(152, 60, 106, 62, C) + R(164, 74, 82, 9, K) + R(164, 90, 60, 9, K) + R(203, 146, 5, 88, C) + [150,178,206,230].map(y => `<circle cx="205.5" cy="${y}" r="9" fill="${C}"/><circle cx="205.5" cy="${y}" r="4" fill="${K}"/>`).join('') + '</g>',
+  plane: () => `<circle cx="300" cy="78" r="40" fill="#F6C500"/><g transform="translate(200 158) rotate(-14)"><path d="M-22 6 L-84 84 L-54 84 L42 10 Z" fill="#2A2A2A"/><path d="M-142 -8 L-176 -66 L-146 -66 L-98 -14 Z" fill="${K}"/><path d="M-154 -10 C-154 -26 -100 -28 0 -28 L104 -28 C142 -28 164 -10 164 0 C164 12 140 20 100 20 L-60 20 C-110 20 -154 6 -154 -10 Z" fill="${W}"/><path d="M-154 -10 C-150 6 -110 20 -60 20 L100 20 C140 20 164 12 164 0 L-152 0 Z" fill="#D6D6D6"/>${[-84,-60,-36,-12,12,36,60,84].map(x => `<rect x="${x}" y="-17" width="11" height="11" rx="3" fill="${K}"/>`).join('')}<path d="M124 -22 C138 -20 148 -14 154 -8 L126 -8 Z" fill="${K}"/><path d="M-6 6 L-34 104 L0 104 L72 6 Z" fill="${K}"/></g>`,
+  editions: () => copy(46, 92, '#12924A') + copy(152, 66, C) + copy(258, 92, '#1D4FB5') + `<circle cx="244" cy="70" r="27" fill="#F6C500"/><path d="M231 70 l9 10 l17 -20" fill="none" stroke="${K}" stroke-width="7"/>`,
+  gift: () => R(108, 86, 200, 158, 'rgba(17,17,17,.35)') + R(96, 74, 200, 158, '#1D4FB5') + R(96, 74, 16, 158, 'rgba(17,17,17,.3)') + R(186, 74, 24, 158, C) + R(96, 140, 200, 24, C) + `<path d="M198 74 C150 20 112 44 142 66 C158 76 182 76 198 74 C246 20 284 44 254 66 C238 76 214 76 198 74 Z" fill="${C}" stroke="${K}" stroke-width="5"/><circle cx="198" cy="74" r="10" fill="${K}"/>`,
+  openbook: () => `<path d="M52 92 L200 116 L348 92 L348 236 L200 260 L52 236 Z" fill="${K}"/><path d="M64 78 C112 66 168 76 200 102 L200 244 C168 220 112 212 64 222 Z" fill="${W}"/><path d="M336 78 C288 66 232 76 200 102 L200 244 C232 220 288 212 336 222 Z" fill="${C}"/>${[112,134,156,178].map((y, i) => `<path d="M84 ${y - 6} C116 ${y - 12} 152 ${y - 6} 180 ${y + 8}" stroke="${K}" stroke-width="6" fill="none" opacity=".75"/>`).join('')}<path d="M268 76 L292 76 L292 170 L280 158 L268 172 Z" fill="#E4382F"/>`,
+  envelope: () => R(62, 74, 292, 184, 'rgba(17,17,17,.35)') + R(52, 64, 292, 184, C) + `<path d="M52 248 L160 158 M344 248 L236 158" stroke="${K}" stroke-width="5"/>`
+    + Array.from({ length: 24 }, (_, i) => { const x = 64 + (i % 8) * 34, y = 74 + Math.floor(i / 8) * 36; return R(x, y, 28, 30, W) + R(x + 3, y + 3, 22, 24, ['#E4382F','#12924A','#F6C500','#8A4FA8','#F07A1A','#1D4FB5','#2F6E8F'][(i * 3) % 7]); }).join(''),
+  couch: () => R(0, 238, 400, 200, 'rgba(17,17,17,.4)') + `<rect x="70" y="84" width="260" height="120" rx="34" fill="#E88AB0"/><path d="M200 88 V170" stroke="#C9608C" stroke-width="5"/>` + [120,165,235,280].map(x => `<circle cx="${x}" cy="122" r="5" fill="#C9608C"/>`).join('') + `<rect x="84" y="160" width="118" height="46" rx="16" fill="#F5A9C6"/><rect x="198" y="160" width="118" height="46" rx="16" fill="#F5A9C6"/><rect x="60" y="196" width="280" height="36" rx="10" fill="#C9608C"/><rect x="38" y="128" width="54" height="106" rx="26" fill="#F5A9C6"/><rect x="308" y="128" width="54" height="106" rx="26" fill="#F5A9C6"/>` + R(66, 232, 14, 16, K) + R(320, 232, 14, 16, K),
+  train: () => `<path d="M60 300 V136 C60 62 122 18 200 18 C278 18 340 62 340 136 V300 Z" fill="${K}"/><rect x="104" y="62" width="192" height="206" rx="20" fill="#D6D6D6"/>` + R(104, 206, 192, 16, '#F07A1A') + R(122, 98, 46, 72, '#2A2A2A') + R(232, 98, 46, 72, '#2A2A2A') + R(176, 90, 48, 132, '#BDBDBD') + R(183, 98, 34, 66, '#2A2A2A') + `<path d="M122 170 L150 98 H168 L140 170 Z M232 170 L260 98 H278 L250 170 Z" fill="rgba(255,255,255,.2)"/>` + `<circle cx="200" cy="77" r="9" fill="#E4382F"/><circle cx="130" cy="240" r="11" fill="#F6C500"/><circle cx="270" cy="240" r="11" fill="#F6C500"/>` + R(96, 266, 208, 12, '#2A2A2A') + `<path d="M130 300 L142 278 M270 300 L258 278" stroke="#D6D6D6" stroke-width="7"/>`,
+  clock: () => R(192, -200, 16, 270, K) + `<circle cx="208" cy="166" r="104" fill="rgba(17,17,17,.35)"/><circle cx="200" cy="158" r="104" fill="${K}"/><circle cx="200" cy="158" r="88" fill="${C}"/>` + Array.from({ length: 12 }, (_, i) => `<rect x="196" y="78" width="8" height="${i % 3 ? 10 : 20}" fill="${K}" transform="rotate(${i * 30} 200 158)"/>`).join('') + `<path d="M200 158 L200 92" stroke="${K}" stroke-width="9" transform="rotate(-10 200 158)"/><path d="M200 158 L200 112" stroke="${K}" stroke-width="13" transform="rotate(-6 200 158)"/><path d="M200 176 L200 88" stroke="#E4382F" stroke-width="4" transform="rotate(-34 200 158)"/><circle cx="200" cy="158" r="9" fill="#E4382F"/>`,
+  track: () => `<path d="M-10 226 H120 L236 96 H410" fill="none" stroke="${W}" stroke-width="22"/>${[[60,226],[178,161],[300,96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${W}" stroke="${K}" stroke-width="9"/>`).join('')}`,
+};
+const inner = (art_[art] ?? art_.track)();
+---
+<svg class="drawing" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill={b} transform="translate(-200 -200) scale(3)" />
+  <polygon points="-400,-300 800,-300 -400,600" fill={a} />
+  <g set:html={inner} />
+</svg>

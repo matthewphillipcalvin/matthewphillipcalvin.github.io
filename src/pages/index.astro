@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Bullet from '../components/Bullet.astro';
+import Lines from '../components/Lines.astro';
+import { site, lines, link } from '../lib/site.js';
+import { essays } from '../lib/essays.js';
+
+const recent = essays.filter((e) => e.home !== false).slice(0, site.homeEssays);
+// Course and first project lead, then the newest writing, then everything else.
+const items = [...site.items.slice(0, 2), ...recent, ...site.items.slice(2)];
+const statuses = { boarding: 'Now boarding', good: 'Good service', planned: 'Planned work' };
+const x = site.express;
+---
+<Base>
+  <header slot="header" class="station">
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="station-row">
+        <div>
+          <h1>{site.name}</h1>
+          <p>{site.tagline}</p>
+        </div>
+        <ul class="served" aria-label="Lines serving this station">
+          {Object.entries(lines).map(([k, l]) => (
+            <li><a href={link(l.href)} aria-label={`${l.name} line`}><Bullet letter={k} color={l.color} ink={l.ink} size={56} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="featured">
+    <a class="express" href={link(x.href)}>
+      <span class="kicker"><Bullet letter={x.letter} color="#111111" ink="#F07A1A" shape="diamond" size={34} />{x.kicker}</span>
+      <h2>{x.title}</h2>
+      <span class="express-text">{x.text}</span>
+      <b>{x.cta} →</b>
+    </a>
+    <section class="board" aria-labelledby="board-heading">
+      <h2 id="board-heading">Service status</h2>
+      <ul>
+        {site.status.map((s) => (
+          <li>
+            <Bullet color={s.color} shape={s.shape} size={26} />
+            <a href={link(s.href)}>{s.name}</a>
+            <span class={`status ${s.status}`}>{statuses[s.status]}</span>
+          </li>
+        ))}
+      </ul>
+      <p>{site.statusNote}</p>
+    </section>
+  </div>
+
+  <Lines items={items} />
+</Base>

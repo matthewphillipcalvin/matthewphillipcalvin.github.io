@@ -1,0 +1,158 @@
+# Everything on the Great Books Course page. Taken from the live syllabus:
+# https://docs.google.com/document/d/1-aFpVrGE8MgHU61qTDfHH9eprgEI-maXsZAit--eOzQ
+
+title: Introduction to the Great Books in (About!) Six Hours a Week or Less
+apply: https://fractalnyc.com/apply/great-books
+applyLabel: Apply at FractalU
+
+pitch: Read six Great Books in six weeks, with other people.
+overview:
+  - By March you will have read six Great Books in full, selections from six more, and about a dozen poems. Every Tuesday we sit in a room together and talk about them.
+  - It is OK if you don’t “get” some of these books. You won’t love everything, and that’s part of the design. If you finish and discover that you love philosophy but can’t stand poetry, or that novels are where you come alive, the course has done its job.
+  - Our guide is The New Lifetime Reading Plan by Clifton Fadiman and John S. Major. By the end you’ll know whether you want to keep going with it, and where to go next.
+
+facts:
+  - [First class, "Tuesday, January 19, 2027"]
+  - [Runs, "Tuesdays 7–9pm, to March 2 (no class February 9)"]
+  - [Where, "134 W 29th St, 2nd floor, Manhattan"]
+  - [Fare, "$60–$180 sliding scale. Pay what you can."]
+  - [Final exam, "Saturday, March 6, New York Public Library"]
+  - [Reading, "About five to six hours a week"]
+  - [Included, "A free printed course reader"]
+
+# PDFs live in public/files and cover pictures in public/images.
+materials:
+  - title: The brochure
+    text: The whole course on one sheet. Good for passing to a friend.
+    image: great-books-brochure.png
+    alt: "Brochure cover: Introduction to the Great Books, with six book spines on a shelf"
+    href: /files/great-books-brochure.pdf
+    label: Open the brochure (PDF, 0.5 MB)
+  - title: The Great Books Supplement
+    text: Every short reading and poem but Krapp’s Last Tape, with an introduction to each author. Students get a printed copy at the first class, so use this one for week one.
+    image: great-books-supplement.png
+    alt: Cover of the Great Books Supplement
+    href: /files/great-books-supplement.pdf
+    label: Open the supplement (PDF, 0.5 MB)
+syllabus: { text: "Rooms, office hours, the code of conduct and everything else:", label: Read the full syllabus, href: "https://docs.google.com/document/d/1-aFpVrGE8MgHU61qTDfHH9eprgEI-maXsZAit--eOzQ/edit?usp=sharing" }
+
+forYou:
+  - You’ve always meant to read the Great Books but didn’t know where to start, or you started alone and stalled.
+  - You’d rather read with other people, and hear what they found in a book you read.
+  - You want to sample widely, from epic to essays to plays, and find out what you like.
+  - You like a bit of structure. A reading list chosen for you, deadlines, and even a test.
+notForYou:
+  - You want expert lectures. I’m a fellow reader, not a professor, and class is a discussion.
+  - You want to go deep on one book. We read a different one every week.
+  - You want a relaxed book club. There’s a midterm and a final, and the reading isn’t optional.
+  - You can’t reliably make Tuesday evenings in Manhattan. There’s no remote option and no recordings.
+
+week:
+  - [A primary text, "A complete work of 70 to 200 pages. This is the heart of the week and the main thing we discuss."]
+  - [A micro-read, "A selection from a longer work, usually one complete chapter, book or essay."]
+  - [A few poems, "Two or three pages, all by one poet."]
+  - [The Plan, "Fadiman and Major’s short chapters on the week’s three authors."]
+weekNote: The three works each week are chosen to speak to each other. Sometimes they agree, and sometimes they argue.
+
+schedule:
+  - date: Jan 19
+    theme: How to face life
+    color: "#E4382F"
+    main: The Stranger
+    by: Albert Camus
+    pages: 120
+    extract: Marcus Aurelius, Meditations, Book II
+    poems: Omar Khayyam, from The Rubaiyat
+  - date: Jan 26
+    theme: How to face death
+    color: "#8A4FA8"
+    main: The Epic of Gilgamesh
+    by: Stephen Mitchell’s version
+    pages: 110
+    extract: Homer, The Iliad, Book IX
+    poems: Emily Dickinson, “I heard a Fly buzz” and “Because I could not stop for Death”
+  - date: Feb 2
+    theme: How to live in a society
+    color: "#1D4FB5"
+    main: On Liberty
+    by: John Stuart Mill
+    pages: 130
+    extract: Henry David Thoreau, Civil Disobedience
+    poems: Robert Frost, “Mending Wall” and “The Road Not Taken”
+  - date: Feb 9
+    closed: No class. Catch up, or get a head start on Mrs. Dalloway, the longest book in the course.
+  - date: Feb 16
+    theme: How to get into people’s minds
+    color: "#F6C500"
+    note: Midterm at the start of class
+    main: Mrs. Dalloway
+    by: Virginia Woolf
+    pages: 180
+    extract: Sei Shōnagon, from The Pillow Book
+    poems: T. S. Eliot, “The Love Song of J. Alfred Prufrock”
+  - date: Feb 23
+    theme: How to reason
+    color: "#12924A"
+    main: A Discourse on the Method
+    by: René Descartes
+    pages: 80
+    extract: Confucius, The Analects, Books II and VII
+    poems: Lucretius, from On the Nature of Things
+  - date: Mar 2
+    theme: How to perform
+    color: "#F07A1A"
+    main: Macbeth
+    by: William Shakespeare
+    pages: 90
+    extract: Samuel Beckett, Krapp’s Last Tape
+    poems: W. B. Yeats, “At the Abbey Theatre” and “When You Are Old”
+  - date: Mar 6
+    color: "#111111"
+    exam: Final exam
+    text: Saturday, in the Rose Main Reading Room at the New York Public Library. Arrive any time from 10:30am to 1:30pm. It’s handwritten, in a blue book, and takes less than an hour.
+
+booksIntro: I picked each edition so our page numbers match in class. I looked for footnotes that help without getting in the way, and for books that are well made, affordable and easy to find.
+booksNote: The extracts and poems are in the course reader, the Great Books Supplement, which every student gets free. The one exception is Krapp’s Last Tape.
+booksLink: { label: How I chose the editions, href: "https://educationofaformerlywanderingman.substack.com/p/how-i-chose-the-editions-for-my-reading" }
+# isbn builds the Bookshop.org and Barnes & Noble links.
+books:
+  - { title: The New Lifetime Reading Plan, edition: "Clifton Fadiman and John S. Major, 4th edition", isbn: 9780062720733, amazon: "https://www.amazon.com/New-Lifetime-Reading-Plan-Literature/dp/0062720732" }
+  - { title: The Stranger, edition: "Albert Camus, tr. Matthew Ward, Vintage International", isbn: 9780679720201, amazon: "https://www.amazon.com/Stranger-Albert-Camus/dp/0679720200/" }
+  - { title: "Gilgamesh: A New English Version", edition: "Stephen Mitchell, Simon & Schuster", isbn: 9780743261692, amazon: "https://www.amazon.com/dp/0743261690" }
+  - { title: On Liberty and The Subjection of Women, edition: "John Stuart Mill, Penguin Classics", isbn: 9780141441474, amazon: "https://www.amazon.com/dp/014144147X" }
+  - { title: Mrs. Dalloway, edition: "Virginia Woolf, Mariner Books Classics", isbn: 9780156628709, amazon: "https://www.amazon.com/dp/0156628708" }
+  - { title: A Discourse on the Method, edition: "René Descartes, tr. Ian Maclean, Oxford World’s Classics", isbn: 9780199540075, amazon: "https://www.amazon.com/dp/0199540071" }
+  - { title: Macbeth, optional: true, edition: "William Shakespeare, The New Oxford Shakespeare", isbn: 9780192862426, amazon: "https://www.amazon.com/Macbeth-Oxford-Shakespeare-Worlds-Classics/dp/0192862421" }
+  - { title: Krapp’s Last Tape & Other Dramatic Pieces, optional: true, edition: "Samuel Beckett, Grove Press", isbn: 9780802144416, amazon: "https://www.amazon.com/Krapps-Last-Other-Dramatic-Pieces/dp/0802144411" }
+
+diplomaIntro: Do these four things and you graduate with a course diploma. My goal is not to fail anyone, and I’ll prepare you well.
+diploma:
+  - [Turn up, "Come to at least four of the six classes, having done the reading."]
+  - [Pass the midterm, "10 to 20 minutes at the start of class 4. You need 80%, with one retake at class 5."]
+  - [Finish a capstone, "One project of your own, done by the last class. See below."]
+  - [Pass the final, "Handwritten, on March 6. You need 80%."]
+
+capstoneIntro: By the last class, put something of your own into the world. Pick at least one.
+capstone:
+  - [Perform a poem, "Memorize one we’ve read, or another piece you love, and present it to the class."]
+  - [Write and publish, "A blog post about a book, the Great Books, or an argument we had in class."]
+  - [Review the books, "Post a review of each work on the Lifetime Shelf, Goodreads or similar."]
+  - [Fix a public page, "Improve a Wikipedia or Wikiquote entry on something we read."]
+
+faq:
+  - q: Is there really a midterm?
+    a: Yes, and a final. If six weeks after reading The Stranger you’ve forgotten who Meursault is, that’s a very limited experience. Also, I miss tests. You need 80% on each. If you don’t pass the midterm you can retake it at class 5, but failing twice means leaving the class.
+  - q: What if I have to miss a week?
+    a: Let me know ahead of time, and still do the reading and homework on time. You can miss two classes. More than that needs clearing with me first.
+  - q: What happens in class?
+    a: It’s a discussion, not a lecture. You’ll learn as much from the other students as from me. Come ready to talk, even if all you have is “I have no idea what was going on in Chapter 5.”
+  - q: Do I need these exact editions?
+    a: They’re strongly encouraged, because we’ll refer to page numbers in class. In translated books the translator also shapes everything you read. You can give the ISBN to any bookstore or library.
+  - q: Can I watch the plays instead of reading them?
+    a: Yes. Try the Stratford Festival’s 2017 production of Macbeth, and John Hurt’s performance of Krapp’s Last Tape.
+  - q: What if I get stuck on a book?
+    a: Keep going. Some books only make sense once you reach the end, and some sentences only make sense in conversation.
+  - q: When do I get the course reader?
+    a: At the first class, or at office hours beforehand. For week one, read from the PDF on this page.
+  - q: Who’s teaching it?
+    a: Me, Matthew Calvin. I’m an economist by training and a fellow reader here, not a professor. I’m about halfway through the authors in The New Lifetime Reading Plan myself.

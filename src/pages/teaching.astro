@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import Lines from '../components/Lines.astro';
+import { site, lines } from '../lib/site.js';
+const items = site.items.filter((i) => i.line === 'T');
+const l = lines.T;
+---
+<Base title="Teaching" description={site.pages.teaching}>
+  <Sign slot="header" title="Teaching" text={site.pages.teaching} bullet={{ letter: 'T', color: l.color, ink: l.ink }} />
+  <Lines items={items} color={l.color} heading="Every stop" />
+</Base>

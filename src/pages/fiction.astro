@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import Lines from '../components/Lines.astro';
+import { site, lines } from '../lib/site.js';
+const items = site.items.filter((i) => i.group === 'fiction');
+const l = lines.W;
+---
+<Base title="Fiction" description={site.pages.fiction}>
+  <Sign slot="header" title="Fiction" text={site.pages.fiction} bullet={{ letter: 'F', color: l.color, ink: l.ink }} />
+  <p class="branch"><a href="https://artnearfuture.world">Transfer to Art of the Near Future World →</a></p>
+  <Lines items={items} color={l.color} heading="Every stop" />
+</Base>

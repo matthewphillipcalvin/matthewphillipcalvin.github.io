@@ -1,0 +1,224 @@
+# ─────────────────────────────────────────────────────────────
+# Everything on the site is edited here.
+# Anything in [SQUARE BRACKETS] is still to be filled in. A link that is
+# still in brackets shows as plain text, so nothing dead gets published.
+# ─────────────────────────────────────────────────────────────
+
+name: Matthew Calvin
+tagline: Reading · Writing · Building — all lines stop here
+bio: Economist, reader and writer in New York City.
+# Written this way so address-harvesting robots miss it, here and on the page.
+# Visitors see a normal, clickable address.
+email: matthew.phillip.calvin [at] gmail [dot] com
+substack: https://educationofaformerlywanderingman.substack.com
+
+# The two transfer bars. Pages on this site (href starts with /) go in the subway
+# bar with a bullet. Other sites go in the commuter-rail bar, by name, with a
+# stripe in "color". shape: circle or diamond.
+links:
+  - { label: Great Books Course, letter: G, color: "#F07A1A", ink: "#111111", shape: diamond, href: /great-books }
+  - { label: Writing, letter: W, color: "#E4382F", href: /writing }
+  - { label: Fiction, letter: F, color: "#E4382F", href: /fiction }
+  - { label: Projects, letter: P, color: "#1D4FB5", href: /projects }
+  - { label: Reading, letter: R, color: "#12924A", href: /reading }
+  - { label: Teaching, letter: T, color: "#F6C500", ink: "#111111", href: /teaching }
+  - { label: Date Me Doc, letter: D, color: "#8A4FA8", href: /date-me }
+  - { label: Substack, color: "#E4382F", href: "https://educationofaformerlywanderingman.substack.com" }
+  - { label: The Lifetime Shelf, color: "#12924A", href: "https://lifetimeshelf.com" }
+  - { label: Goodreads, color: "#8A8D8F", href: "https://www.goodreads.com/user/show/196314811-matthew-calvin" }
+  - { label: LinkedIn, color: "#1D4FB5", href: "https://www.linkedin.com/in/matthew-calvin-080089350/" }
+  - { label: Instagram, color: "#F6C500", href: "https://www.instagram.com/greatbooksnyc/" }
+
+# The orange panel.
+express:
+  letter: G
+  kicker: Express service · starts January 2027
+  title: The Great Books Course
+  text: >-
+    Want to read the Great Books but not sure where to start? Six weeks, six
+    books read in full, with poems and extracts alongside. Tuesdays 7–9pm in
+    Manhattan, January 19 to March 2.
+  cta: Board now
+  href: /great-books
+
+# The black board. status: boarding, good or planned.
+status:
+  - { name: Great Books, color: "#F07A1A", shape: diamond, status: boarding, href: /great-books }
+  - { name: Substack, color: "#E4382F", status: good, href: /writing }
+  - { name: Lifetime Shelf, color: "#12924A", status: good, href: "https://lifetimeshelf.com" }
+  - { name: Date Me Doc, color: "#8A4FA8", status: planned, href: /date-me }
+statusNote: Date Me Doc is under construction. Thank you for your patience.
+
+# The introduction on each page.
+pages:
+  writing: Every essay from my Substack, Education of a Formerly Wandering Man, newest first.
+  fiction: Short stories about the near future. All four were first published at Art of the Near Future World, where they were finalists.
+  projects: Things I’ve built and made.
+  teaching: Courses and talks.
+  reading: What I’m reading, and what I made of it.
+
+# How many of the newest Substack posts the homepage shows.
+homeEssays: 2
+
+# ── Projects, reading lists, teaching ────────────────────────
+# To add something, copy one block and change it. They appear in this order.
+#   line     W Writing · P Projects · R Reading · T Teaching
+#   stop     short name for the strip map (optional; defaults to title)
+#   excerpt  shown over the picture on hover, focus or tap
+#   image    a file in /public/images, e.g. shelf.jpg (optional)
+#   alt      describes the image
+#   art      drawing used when there is no image:
+#            stack, shelf, reader, plane, editions, gift, openbook,
+#            envelope, couch, train, clock, track
+#   colors   the two colours behind the drawing
+items:
+  - line: T
+    title: The Great Books Course
+    stop: Great Books Course
+    kind: Course
+    year: 2027
+    summary: A six-week, in-person course through the Great Books. Starts January 19.
+    excerpt: The Stranger, Gilgamesh, On Liberty, Mrs. Dalloway, Discourse on the Method, Macbeth. One a week.
+    cta: Board now
+    href: /great-books
+    art: stack
+    colors: ["#F6C500", "#F07A1A"]
+
+  - line: P
+    title: The Lifetime Shelf
+    kind: Website
+    year: 2026
+    summary: Track your way through The New Lifetime Reading Plan. A site I designed.
+    excerpt: Rate what you read, keep notes, and see what your friends are reading.
+    cta: Visit the site
+    href: https://lifetimeshelf.com
+    art: shelf
+    colors: ["#1D4FB5", "#12924A"]
+
+  - line: T
+    title: Why I Love Airline Deregulation (With A Twist Ending)
+    stop: Airline Deregulation
+    kind: Talk
+    year: 2026
+    summary: My Learning Night talk on one of the great US policy wins of the 20th century.
+    excerpt: “In 1978 we deregulated the airlines. What does this mean, why do people hate it…?”
+    cta: Watch on Substack
+    href: https://educationofaformerlywanderingman.substack.com/p/why-i-love-airline-deregulation-with
+    art: plane
+    colors: ["#E4382F", "#F4F2EC"]
+
+  - line: P
+    title: The Great Books Supplement
+    stop: Great Books Supplement
+    kind: Course reader
+    year: 2026
+    summary: The free reader for the course, with eleven public-domain extracts and poems.
+    excerpt: Every author gets a short introduction, notes on the translation, and ideas to keep in mind.
+    cta: Get the PDF
+    href: https://educationofaformerlywanderingman.substack.com/p/introducing-the-great-books-supplement
+    art: reader
+    colors: ["#F7F1DE", "#1D4FB5"]
+
+  - line: R
+    title: Best Books of 2026
+    stop: Best of 2026
+    kind: Reading list
+    year: 2026
+    summary: My favourite reads this year, on Goodreads.
+    excerpt: The one that surprised me most was Gone Girl by Gillian Flynn.
+    cta: See my Goodreads
+    href: https://www.goodreads.com/user/show/196314811-matthew-calvin
+    art: openbook
+    colors: ["#12924A", "#F6C500"]
+
+  # Short stories. "group: fiction" also puts them on the Fiction page.
+  # The text of each one is in src/stories, in a file named after "story".
+  - line: W
+    group: fiction
+    title: I am a grown adult and can be trusted to use the postal service responsibly
+    stop: I Am a Grown Adult
+    kind: Short story
+    year: 2026
+    summary: It is 2040, Congress is ending letter delivery, and there are eighty-four stamps on the envelope.
+    excerpt: “Actually, thinking about it, you’re not just my dearest sister, you’re also my least dear sister. Let me start again.”
+    cta: Read the story
+    href: /stories/i-am-a-grown-adult
+    story: i-am-a-grown-adult
+    firstPublished: { name: Art of the Near Future World, date: November 2026, href: "https://artnearfuture.world/stories/i-am-a-grown-adult" }
+    art: envelope
+    colors: ["#1D4FB5", "#F4F2EC"]
+
+  - line: W
+    group: fiction
+    title: A Story You Already Know
+    kind: Short story
+    year: 2026
+    summary: Every want has been met. The couch is perfect, pink and plush. Now what?
+    excerpt: “Let me tell you a story you already know. Are you sitting comfortably? Then I’ll begin…”
+    cta: Read the story
+    href: /stories/a-story-you-already-know
+    story: a-story-you-already-know
+    firstPublished: { name: Art of the Near Future World, date: June 2026, modified: true, href: "https://artnearfuture.world/stories/a-story-you-already-know" }
+    art: couch
+    colors: ["#8A4FA8", "#111111"]
+
+  - line: W
+    group: fiction
+    title: A traveler from an antique land
+    stop: A Traveler from an Antique Land
+    kind: Short story
+    year: 2026
+    summary: New York’s subway and the people who ride it, from 2026 onward.
+    excerpt: “The woman takes a deep breath and forces herself into the slow current…”
+    cta: Read the story
+    href: /stories/a-traveler-from-an-antique-land
+    story: a-traveler-from-an-antique-land
+    firstPublished: { name: Art of the Near Future World, date: April 2026, href: "https://artnearfuture.world/stories/a-traveler-from-an-antique-land" }
+    art: train
+    colors: ["#2A2A2A", "#F07A1A"]
+
+  - line: W
+    group: fiction
+    title: 31 years, 11 months, and 25 days
+    stop: 31 Years
+    kind: Short story
+    year: 2025
+    summary: A long New York love affair, nearly at its end.
+    excerpt: “We met in New York on a cold January morning in 1994 and since then I have been a constant part of his life.”
+    cta: Read the story
+    href: /stories/31-years
+    story: 31-years
+    firstPublished: { name: Art of the Near Future World, date: October 2025, href: "https://artnearfuture.world/stories/31-years" }
+    art: clock
+    colors: ["#2F6E8F", "#E4382F"]
+
+  # A blank to copy. Delete the # signs and fill it in.
+  # - line: P
+  #   title: My new project
+  #   kind: Website
+  #   year: 2027
+  #   summary: One line on what it is.
+  #   excerpt: A line or two for the hover text.
+  #   cta: Take a look
+  #   href: https://example.com
+  #   art: track
+  #   colors: ["#8A4FA8", "#1D4FB5"]
+
+# ── Essays ───────────────────────────────────────────────────
+# New Substack posts appear by themselves. This is only for touching one up:
+# use the last part of its web address, then any of
+# stop, kind, summary, excerpt, image, alt, art, colors, home (false hides it
+# from the homepage, hide: true from the Writing page too).
+essays:
+  why-i-love-airline-deregulation-with:
+    hide: true   # a talk, so it is listed under Teaching above
+  introducing-the-great-books-supplement:
+    home: false
+  how-i-chose-the-editions-for-my-reading:
+    stop: Choosing the Editions
+    art: editions
+    colors: ["#111111", "#E4382F"]
+  three-books-i-give-to-friends:
+    stop: Three Books I Give
+    art: gift
+    colors: ["#F6C500", "#E4382F"]

@@ -1,0 +1,4 @@
+---
+const { letter = '', color, ink = '#FFFFFF', shape = 'circle', size = 30 } = Astro.props;
+---
+<span class:list={['bullet', shape]} style={`--c:${color};--i:${ink};--s:${size}px`} aria-hidden="true"><span>{letter}</span></span>

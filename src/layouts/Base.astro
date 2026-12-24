@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import Bullet from '../components/Bullet.astro';
+import Email from '../components/Email.astro';
+import { site, link } from '../lib/site.js';
+const here = site.links.filter((l) => l.href.startsWith('/'));
+const away = site.links.filter((l) => !l.href.startsWith('/'));
+const { title, description = site.bio } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 32 16 16 32 0 16z' fill='%23F07A1A'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Libre+Caslon+Text:wght@700&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="header" />
+    <nav class="transfer" aria-label="On this site">
+      <div class="wrap">
+        <span class="transfer-label">Transfer to</span>
+        {here.map((l) => {
+          const href = link(l.href);
+          const Tag = href ? 'a' : 'span';
+          return <Tag class="transfer-link" href={href ?? undefined}><Bullet {...l} />{l.label}{!href && <em>[URL]</em>}</Tag>;
+        })}
+      </div>
+    </nav>
+    <nav class="rail" aria-label="Elsewhere">
+      <div class="wrap">
+        <span class="rail-label">Transfer is also available to</span>
+        <ul>
+          {away.map((l) => {
+            const href = link(l.href);
+            const Tag = href ? 'a' : 'span';
+            return <li><Tag href={href ?? undefined} style={`--c:${l.color}`}>{l.label}{!href && ' [URL]'}</Tag></li>;
+          })}
+        </ul>
+      </div>
+    </nav>
+    <main id="main" class="wrap"><slot /></main>
+    <footer>
+      <div class="mosaic">
+        <div class="nameplate">
+          <span class="plate-name">{site.name}</span>
+          <span><Email /> · © {new Date().getFullYear()} · Stand clear of the closing doors</span>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      document.querySelectorAll('.email').forEach((a) => {
+        const address = a.textContent.trim().replace(' [at] ', '@').replace(/ \[dot\] /g, '.');
+        a.textContent = address;
+        a.href = 'mail' + 'to:' + address;
+      });
+    </script>
+  </body>
+</html>

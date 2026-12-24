@@ -1,0 +1,27 @@
+---
+import Bullet from './Bullet.astro';
+import Art from './Art.astro';
+import { lines, link, slugify } from '../lib/site.js';
+const { item } = Astro.props;
+const l = lines[item.line];
+const href = link(item.href);
+const Tag = href ? 'a' : 'div';
+---
+<li class="cell" id={`stop-${slugify(item.stop ?? item.title)}`} data-line={item.line}>
+  <Tag class="car" href={href ?? undefined}>
+    <span class="art">
+      {item.image
+        ? <img src={link(`/images/${item.image}`)} alt={item.alt ?? ''} loading="lazy" />
+        : <Art art={item.art} colors={item.colors} />}
+    </span>
+    <span class="info">
+      <span class="kind"><Bullet letter={item.line} color={l.color} ink={l.ink} size={26} />{item.kind} · {item.year}</span>
+      <strong>{item.title}</strong>
+      <span class="summary">{item.summary}</span>
+    </span>
+    <span class="reveal">
+      <span>{item.excerpt}</span>
+      <b style={`color:${l.light}`}>{item.cta} →</b>
+    </span>
+  </Tag>
+</li>

@@ -1,0 +1,28 @@
+---
+// One page per file in src/stories, matched to its entry in site.yaml by "story".
+import Base from '../../layouts/Base.astro';
+import Sign from '../../components/Sign.astro';
+import { site, link } from '../../lib/site.js';
+export function getStaticPaths() {
+  const files = import.meta.glob('../../stories/*.md', { eager: true });
+  const items = site.items.filter((i) => i.story);
+  return items.map((item, n) => {
+    const file = files[`../../stories/${item.story}.md`];
+    if (!file) throw new Error(`site.yaml: "${item.title}" needs a file called src/stories/${item.story}.md`);
+    return { params: { story: item.story }, props: { item, Content: file.Content, next: items[(n + 1) % items.length] } };
+  });
+}
+const { item, Content, next } = Astro.props;
+const first = item.firstPublished;
+---
+<Base title={item.title} description={item.summary}>
+  <Sign slot="header" title={item.title} text={`Short story by ${site.name}`} bullet={{ letter: 'F', color: '#E4382F', ink: '#FFFFFF' }} long={item.title.length > 40} />
+  <article class="story">
+    {first && <p class="first">{first.modified ? 'This story has been modified slightly from the version first published at' : 'First published at'} <a href={first.href}>{first.name}</a>, {first.date}.</p>}
+    <Content />
+  </article>
+  <nav class="onward" aria-label="More fiction">
+    <a href={link('/fiction')}>← All fiction</a>
+    {next !== item && <a href={link(next.href)}>Next stop: {next.title} →</a>}
+  </nav>
+</Base>

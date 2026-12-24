@@ -1,0 +1,16 @@
+---
+// The black station sign at the top of every page but the homepage.
+import Bullet from './Bullet.astro';
+import { site, link } from '../lib/site.js';
+const { title, text, bullet, long } = Astro.props;
+---
+<header class="station">
+  <div class="wrap">
+    <div class="rule"></div>
+    <a class="home" href={link('/')}>← {site.name}</a>
+    <div class="station-row">
+      <div><h1 class:list={{ long }}>{title}</h1>{text && <p>{text}</p>}</div>
+      {bullet && <Bullet {...bullet} size={bullet.shape === 'diamond' ? 72 : 84} />}
+    </div>
+  </div>
+</header>

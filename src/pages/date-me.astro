@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import { site, link } from '../lib/site.js';
+import { Content } from '../data/date-me.md';
+import source from '../data/date-me.md?raw';
+const ready = source.replace(/<!--[\s\S]*?-->/g, '').trim() !== '';
+---
+<Base title="Date Me Doc" description="The Date Me Doc.">
+  <Sign slot="header" title="Date Me Doc" bullet={{ letter: 'D', color: '#8A4FA8', ink: '#FFFFFF' }} />
+  {ready ? <article class="prose"><Content /></article> : (
+    <section class="works">
+      <h2>Planned work</h2>
+      <p class="works-line">This line is under construction.</p>
+      <p>Trains are running on every other line in the meantime. Thank you for your patience.</p>
+      <a class="button" href={link('/')}>Back to {site.name}</a>
+    </section>
+  )}
+</Base>

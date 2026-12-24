@@ -1,0 +1,16 @@
+{
+  "name": "matthew-calvin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "fast-xml-parser": "^5.12.1",
+    "yaml": "^2.9.1"
+  }
+}

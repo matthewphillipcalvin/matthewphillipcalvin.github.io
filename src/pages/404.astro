@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import { site, link } from '../lib/site.js';
+---
+<Base title="Not in service">
+  <Sign slot="header" title="Not in service" text="There is no stop at this address." />
+  <section class="works"><p>The page may have moved, or never opened.</p><a class="button" href={link('/')}>Back to {site.name}</a></section>
+</Base>
