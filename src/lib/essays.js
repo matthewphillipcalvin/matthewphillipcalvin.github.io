@@ -1,5 +1,5 @@
-// Reads the Substack feed when the site is built. The feed only carries recent
-// posts and can be unreachable, so it is merged over a saved list.
+// Gathers Substack posts when the site is built: the saved list, then what the
+// live site already shows, then the newest posts from Substack.
 import { XMLParser } from 'fast-xml-parser';
 import backup from '../data/essays-backup.json';
 import { site } from './site.js';
@@ -26,39 +26,70 @@ function opening(html = '') {
   }
 }
 
-async function fromFeed() {
+const toPost = (i) => ({
+  slug: slugOf(i.link),
+  title: text(String(i.title)),
+  summary: text(String(i.description ?? '')),
+  date: i.date,
+  href: i.link,
+  excerpt: opening(i.content),
+});
+
+async function get(url) {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
+    headers: { 'user-agent': 'Mozilla/5.0 (personal site build)' },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res;
+}
+
+const feed = `${site.substack}/feed`;
+const live = process.env.SITE_URL && `${process.env.SITE_URL}${process.env.BASE_PATH ?? ''}/essays.json`;
+
+const sources = {
+  // Everything the site already lists, so older posts never drop off.
+  'the live site': async () => (live ? (await get(live)).json() : []),
+  'the Substack feed': async () => {
+    const xml = new XMLParser({ processEntities: false }).parse(await (await get(process.env.FEED_URL || feed)).text());
+    return [xml.rss.channel.item ?? []].flat().map((i) =>
+      toPost({ ...i, date: new Date(i.pubDate).toISOString().slice(0, 10), content: i['content:encoded'] }));
+  },
+  // Substack often refuses requests from build servers. This relay reads the same public feed.
+  'the feed relay': async () => {
+    const relay = process.env.RELAY_URL || `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`;
+    const data = await (await get(relay)).json();
+    if (data.status !== 'ok') throw new Error(data.message || 'no answer');
+    return data.items.map((i) => toPost({ ...i, date: i.pubDate.slice(0, 10) }));
+  },
+};
+
+async function read(name) {
   try {
-    const res = await fetch(process.env.FEED_URL || `${site.substack}/feed`, {
-      signal: AbortSignal.timeout(15000),
-      headers: { 'user-agent': 'Mozilla/5.0 (personal site build)' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = new XMLParser({ processEntities: false }).parse(await res.text());
-    const posts = [xml.rss.channel.item ?? []].flat().map((i) => ({
-      slug: slugOf(i.link),
-      title: text(String(i.title)),
-      summary: text(String(i.description ?? '')),
-      date: new Date(i.pubDate).toISOString().slice(0, 10),
-      href: i.link,
-      excerpt: opening(i['content:encoded']),
-    }));
-    console.log(`[essays] ${posts.length} posts from the Substack feed`);
+    const posts = (await sources[name]()).filter((p) => p.href.startsWith(`${site.substack}/`));
+    console.log(`[essays] ${posts.length} posts from ${name}`);
     return posts;
   } catch (e) {
-    console.warn(`[essays] Substack feed unavailable (${e.message}); using the saved list`);
+    console.warn(`[essays] could not read ${name}: ${e.message}`);
     return [];
   }
 }
 
-const merged = new Map(backup.map((p) => [p.slug, p]));
-for (const p of await fromFeed()) {
-  const saved = merged.get(p.slug);
+const known = await read('the live site');
+let latest = await read('the Substack feed');
+if (!latest.length) latest = await read('the feed relay');
+
+const saved = new Map(backup.map((p) => [p.slug, p]));
+const merged = new Map(saved);
+for (const p of [...known, ...latest]) {
   // A hand-picked excerpt in the saved list beats the automatic one.
-  merged.set(p.slug, { ...p, excerpt: saved?.excerpt || p.excerpt });
+  merged.set(p.slug, { ...p, excerpt: saved.get(p.slug)?.excerpt || p.excerpt });
 }
+export const allPosts = [...merged.values()];
+console.log(`[essays] ${allPosts.length} posts in all`);
 
 /** Every essay, newest first, in the same shape as an item in site.yaml. */
-export const essays = [...merged.values()]
+export const essays = [...allPosts]
   .sort((a, b) => b.date.localeCompare(a.date))
   .filter((p) => !site.essays?.[p.slug]?.hide)
   .map((p) => ({
