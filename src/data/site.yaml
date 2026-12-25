@@ -10,7 +10,7 @@ bio: Economist, reader and writer in New York City.
 # Write an address as  name [at] domain [dot] com  so address-harvesting robots
 # miss it. Visitors see a normal, clickable address. Anything without [at] in it
 # shows as plain text.
-email: Email pending
+email: hello [at] matthewphillipcalvin [dot] com
 substack: https://educationofaformerlywanderingman.substack.com
 
 # The two transfer bars. Pages on this site (href starts with /) go in the subway
