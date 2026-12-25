@@ -7,9 +7,10 @@
 name: Matthew Calvin
 tagline: Reading · Writing · Building — all lines stop here
 bio: Economist, reader and writer in New York City.
-# Written this way so address-harvesting robots miss it, here and on the page.
-# Visitors see a normal, clickable address.
-email: matthew.phillip.calvin [at] gmail [dot] com
+# Write an address as  name [at] domain [dot] com  so address-harvesting robots
+# miss it. Visitors see a normal, clickable address. Anything without [at] in it
+# shows as plain text.
+email: Email pending
 substack: https://educationofaformerlywanderingman.substack.com
 
 # The two transfer bars. Pages on this site (href starts with /) go in the subway

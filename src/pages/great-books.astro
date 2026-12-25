@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Sign from '../components/Sign.astro';
 import Bullet from '../components/Bullet.astro';
 import Email from '../components/Email.astro';
-import { course as c, link } from '../lib/site.js';
+import { course as c, site, link } from '../lib/site.js';
 const sections = [['overview', 'Overview'], ['materials', 'Brochure and reader'], ['timetable', 'Timetable'], ['books', 'Books'], ['diploma', 'Diploma'], ['faq', 'Questions'], ['apply', 'Apply']];
 let n = 0;
 ---
@@ -99,7 +99,7 @@ let n = 0;
     <section id="faq">
       <h2 class="band">Questions</h2>
       <div class="faq">{c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-      <p class="after">Something else? Write to me at <Email />.</p>
+      <p class="after">Something else? {site.email.includes('[at]') ? 'Write to me at ' : ''}<Email />.</p>
     </section>
 
     <section id="apply" class="last-call">
