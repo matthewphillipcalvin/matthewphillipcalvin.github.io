@@ -56,7 +56,8 @@ h1, h2, p { margin: 0; }
 .board h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #BDBDBD; padding-bottom: 14px; }
 .board li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #333333; }
 .board li a { flex: 1; font-weight: 700; }
-.status { font-size: 14px; font-weight: 700; }
+.board .stop-name { flex: 1; font-weight: 700; }
+.status { font-size: 14px; font-weight: 700; text-align: right; text-wrap: balance; }
 .status.boarding { color: var(--ink); background: #F6C500; padding: 4px 8px; border-radius: 2px; }
 .status.good { color: #7FE0A4; }
 .status.planned { color: #FFB27A; }

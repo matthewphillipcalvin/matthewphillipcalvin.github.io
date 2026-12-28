@@ -42,8 +42,8 @@ const x = site.express;
         {site.status.map((s) => (
           <li>
             <Bullet color={s.color} shape={s.shape} size={26} />
-            <a href={link(s.href)}>{s.name}</a>
-            <span class={`status ${s.status}`}>{statuses[s.status]}</span>
+            {s.href ? <a href={link(s.href)}>{s.name}</a> : <span class="stop-name">{s.name}</span>}
+            <span class={`status ${s.status}`}>{s.label ?? statuses[s.status]}</span>
           </li>
         ))}
       </ul>

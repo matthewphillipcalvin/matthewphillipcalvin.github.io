@@ -42,11 +42,13 @@ express:
   cta: Board now
   href: /great-books
 
-# The black board. status: boarding, good or planned.
+# The black board. status: boarding, good or planned. label replaces the usual
+# words for that status, and an entry without href is shown without a link.
 status:
   - { name: Great Books, color: "#F07A1A", shape: diamond, status: boarding, href: /great-books }
   - { name: Substack, color: "#E4382F", status: good, href: /writing }
   - { name: Lifetime Shelf, color: "#12924A", status: good, href: "https://lifetimeshelf.com" }
+  - { name: Magazine, color: "#0B6B70", status: planned, label: Planned by December 31st }
   - { name: Date Me Doc, color: "#8A4FA8", status: planned, href: /date-me }
 statusNote: Date Me Doc is under construction. Thank you for your patience.
 
