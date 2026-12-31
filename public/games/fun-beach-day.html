@@ -68,6 +68,7 @@ h1,h2{font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 #g.pre #hud,#g.pre .go,#g.bare #hud,#g.bare .go{display:none}
 @media(max-width:760px){#hud{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding-top:9px}#nd{grid-column:1/-1;grid-row:2;gap:6px 14px}.n{font-size:14px}#note{font-size:16px;padding:7px 14px}#bag{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.bob svg{animation:none}#cf{display:none}.n i,.ob{transition:none}}
+.rc{background:#4a1f4f;color:#fff;border:0;padding:16px 18px 18px;margin:18px 0;text-align:left;font-size:16px;line-height:1.4}.rc h3{font:inherit;margin:0;color:inherit;letter-spacing:inherit}.rc i{font-style:normal}.rc p{margin:8px 0 14px!important;font-size:16px;text-wrap:pretty}.rc a{display:inline-flex;align-items:center;min-height:48px;padding:9px 18px;background:#ffd23e;color:#3a163f;font-weight:700;font-size:18px;line-height:1.15;text-decoration:none;border-radius:6px}.rc a:hover{text-decoration:underline}.rc a:focus-visible{outline:3px solid #fff;outline-offset:3px}.rc{border-radius:4px;margin-top:26px}.rc h3{font-size:22px;font-weight:700}
 </style>
 </head>
 <body>
@@ -236,7 +237,7 @@ async function shade(){busy=true;$('bub').hidden=true;$('p-rocks').hidden=true;$
   const p=ask(Q,['Turn around','One step forward'],'q'),bs=$('dl').querySelectorAll('.r button');bs[0].disabled=true;bs[0].innerHTML='<s>Turn around</s> (not available)';bs[1].focus({preventScroll:true});await p}
  $('dl').hidden=true;me.x-=0;$('wh').style.transition='opacity 2.500s';$('wh').style.zIndex=8;$('wh').style.opacity=1;A.amb(.03,.04);await wait(2900);A.amb(0,0);
  A.knock();await wait(1900);[0,.42,.84,1.260].forEach(t=>A.knock(t));await wait(2300);
- await ask('<h2>A man is dead.</h2><p>One shot. A pause. Then four more.</p><p>It had been a good day, and he’d been happy. He knew he had broken it.</p><p>This game can’t tell you the man’s name. The book only ever calls him “the Arab”.</p>',['Play again'],'end');
+ await ask('<h2>A man is dead.</h2><p>One shot. A pause. Then four more.</p><p>It had been a good day, and he’d been happy. He knew he had broken it.</p><p>This game can’t tell you the man’s name. The book only ever calls him “the Arab”.</p><aside class="rc"><h3>Read <i>The Stranger</i> with me</h3><p>I’m Matthew Calvin, and this game goes with my course, <b>Introduction to the Great Books in (About!) Six Hours a Week or Less</b>. In six weeks we read six books in full, excerpts from six more, and poems by six poets. We talk about them on Tuesday evenings in Manhattan, starting January 19. It’s $60 to $180, and you pay what you can.</p><a href="https://matthewphillipcalvin.com/great-books">Find out more and apply</a></aside>',['Play again'],'end');
  $('wh').style.transition='';$('wh').style.zIndex='';begin()}
 function begin(){fresh();$('g').className='';hud();sv=-1;place.last='';build();cam=camT=clampC(me.x*k-vw/2);$('dl').hidden=true;busy=false;follow=true;idle=0;A.play=1;A.at=0;A.i=0;A.amb(.06,0);note('Tap anything with a name to play! Drag to see more beach!',7)}
 $('go').onclick=()=>{A.init();begin()};
