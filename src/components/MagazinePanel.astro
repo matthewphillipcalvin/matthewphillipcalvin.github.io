@@ -1,0 +1,21 @@
+---
+// The magazine's panel on the homepage.
+import Bullet from './Bullet.astro';
+import { magazine as m, link } from '../lib/site.js';
+---
+<section class="issue" aria-labelledby="issue-heading">
+  <div class="issue-text">
+    <span class="kicker"><Bullet letter="M" color="#FFFFFF" ink="#0B4F54" size={34} />{m.kicker}</span>
+    <h2 id="issue-heading">{m.title}</h2>
+    <p class="issue-tag">{m.tagline}</p>
+    <p>{m.text}</p>
+    <div class="issue-buttons">
+      <a class="button light" href={link('/magazine')}>Read it here →</a>
+      <a class="button outline" href={link(m.pdf)} download>{m.pdfLabel}</a>
+    </div>
+  </div>
+  <a class="issue-art" href={link('/magazine')} aria-hidden="true" tabindex="-1">
+    <span class="spread"><img src={link('/images/magazine/14.webp')} alt="" loading="lazy" /><img src={link('/images/magazine/15.webp')} alt="" loading="lazy" /></span>
+    <img class="front" src={link('/images/magazine/01.webp')} alt="" loading="lazy" />
+  </a>
+</section>

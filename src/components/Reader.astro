@@ -1,0 +1,315 @@
+---
+// The page-turning magazine reader. Its words and links are in src/data/magazine.yaml.
+import { magazine as m, link } from '../lib/site.js';
+const names = Array.from({ length: m.pages }, (_, i) => {
+  const n = i + 1;
+  if (n === 1) return `Front cover of ${m.title}`;
+  if (n === 3) return 'Contents';
+  if (n === 9) return 'Advertisement for The Lifetime Shelf';
+  if (n === 27) return 'Advertisement for the Great Books Course';
+  if (n === 28) return 'Back cover: advertisement for The Odyssey, Unhinged Edition';
+  return m.contents.filter((c) => c.page <= n).at(-1).title;
+});
+const data = {
+  pages: m.pages, names, base: link('/images/magazine/01.webp').replace('01.webp', ''),
+  links: m.links.map((l) => ({ ...l, href: l.to ? `#p${l.to}` : link(l.href) })),
+};
+---
+<section class="reader" id="reader" aria-label="Magazine reader">
+  <div class="stage" tabindex="0" role="group" aria-label="Magazine. Use the left and right arrow keys to turn the pages.">
+    <div class="book">
+      <div class="edge l"></div><div class="edge r"></div>
+      <div class="side l" hidden><img alt="" draggable="false" /></div>
+      <div class="side r"><img src={link('/images/magazine/01.webp')} alt={names[0]} draggable="false" /></div>
+      <div class="leaf" hidden aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button type="button" data-go="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
+    <p class="where" aria-live="polite">Front cover</p>
+    <button type="button" data-go="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+    <span class="tools">
+      <button type="button" data-go="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" /></svg><span>Zoom in</span></button>
+      <button type="button" data-go="full" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg><span>Full screen</span></button>
+    </span>
+  </div>
+  <dialog class="zoom" aria-label="Zoomed-in pages">
+    <div class="zoom-bar"><button type="button" data-zoom="out" aria-label="Smaller">−</button><button type="button" data-zoom="in" aria-label="Larger">+</button><button type="button" data-zoom="close">Close</button></div>
+    <div class="zoom-pan" tabindex="0"><div class="zoom-pages"></div></div>
+  </dialog>
+  <noscript><p class="after">Page turning needs JavaScript. You can <a href={link(m.pdf)}>open the PDF</a> instead.</p></noscript>
+</section>
+<nav class="mag-stops" aria-label="In this issue">
+  <h2 class="band">In this issue</h2>
+  <div class="strip-scroll">
+    <ol class="strip" style={`--n:${m.contents.length}`}>
+      {m.contents.map((c) => <li><a href={`#p${c.page}`} data-page={c.page}><i style={`--c:${c.color}`}></i><span>{c.title}{c.label && <small>Page {c.label}</small>}</span></a></li>)}
+    </ol>
+  </div>
+</nav>
+<script is:inline define:vars={{ data }}>
+{
+  const { pages: N, names, base, links } = data;
+  const $ = (s, r = document) => r.querySelector(s);
+  const reader = $('#reader'), stage = $('.stage', reader), book = $('.book', reader), leaf = $('.leaf', reader);
+  const sideL = $('.side.l', book), sideR = $('.side.r', book), edgeL = $('.edge.l', book), edgeR = $('.edge.r', book);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const STRIPS = 12;
+  let W = 0, H = 0, single = false, at = 0, flip = null, raf = 0;
+
+  // A "spot" is one resting position. Two-page view: 0 is the closed front cover, then
+  // pages 2-3, 4-5 and so on. One-page view (phones): each page is its own spot.
+  const last = () => (single ? N - 1 : N / 2);
+  const left = (s) => (single || s === 0 ? 0 : 2 * s);
+  const right = (s) => (single ? s + 1 : 2 * s + 1 > N ? 0 : 2 * s + 1);
+  const spotOf = (p) => (single ? p - 1 : Math.floor(p / 2));
+  const firstPage = (s) => left(s) || right(s);
+  const src = (p) => `${base}${String(p).padStart(2, '0')}${W * devicePixelRatio > 1050 ? '-large' : ''}.webp`;
+  const cache = new Map();
+  const load = (p) => {
+    if (!p) return Promise.resolve();
+    const u = src(p);
+    if (!cache.has(u)) { const i = new Image(); i.src = u; cache.set(u, { i, done: i.decode().catch(() => cache.delete(u)) }); }
+    return cache.get(u).done;
+  };
+
+  // Build the turning page once: a chain of narrow strips, each hinged on the one
+  // before it, so the sheet bends like paper instead of swinging like a door.
+  const strips = [];
+  let parent = leaf;
+  for (let i = 0; i < STRIPS; i++) {
+    const s = document.createElement('div'); s.className = 'bend';
+    s.innerHTML = '<div class="face front"><b></b></div><div class="face back"><b></b></div>';
+    parent.append(s); parent = s;
+    strips.push({ s, f: s.children[0], b: s.children[1], fs: s.children[0].firstChild, bs: s.children[1].firstChild });
+  }
+
+  function setSide(el, p) {
+    el.hidden = !p;
+    if (el.dataset.p === `${p}-${src(p || 1)}`) return;
+    el.dataset.p = `${p}-${src(p || 1)}`;
+    el.querySelectorAll('a').forEach((a) => a.remove());
+    if (!p) return;
+    const img = el.firstElementChild;
+    img.src = src(p); img.alt = names[p - 1];
+    for (const l of links.filter((x) => x.page === p)) {
+      const a = document.createElement('a');
+      a.href = l.href; a.draggable = false; a.setAttribute('aria-label', l.label); a.title = l.label;
+      ['left', 'top', 'width', 'height'].forEach((k, i) => { a.style[k] = `${l.box[i]}%`; });
+      el.append(a);
+    }
+  }
+  const shift = (s) => (single || s === 0 ? -W / 2 : s === last() ? W / 2 : 0);
+  function place(x, s) {
+    book.style.transform = `translateX(${x}px)`;
+    edgeL.style.width = `${single ? 0 : (7 * s) / last()}px`;
+    edgeR.style.width = `${single ? 0 : (7 * (last() - s)) / last()}px`;
+  }
+  const printed = (p) => p - 2;
+  function describe(s) {
+    const l = left(s), r = right(s);
+    if (r === 1) return 'Front cover';
+    if (l === N || r === N) return 'Back cover';
+    const inner = [l, r].filter((p) => p > 2 && p < N - 1).map(printed);
+    if (l === 2 || r === 2) return inner.length ? 'Inside front cover and page 1' : 'Inside front cover';
+    if (l === N - 1 || r === N - 1) return inner.length ? `Page ${inner[0]} and inside back cover` : 'Inside back cover';
+    return inner.length > 1 ? `Pages ${inner[0]}–${inner[1]} of ${N - 4}` : `Page ${inner[0]} of ${N - 4}`;
+  }
+  function rest() {
+    leaf.hidden = true; flip = null;
+    setSide(sideL, left(at)); setSide(sideR, right(at));
+    book.style.setProperty('--sl', 0); book.style.setProperty('--sr', 0);
+    place(shift(at), at);
+    $('.where', reader).textContent = describe(at);
+    $('[data-go=prev]', reader).disabled = at === 0;
+    $('[data-go=next]', reader).disabled = at === last();
+    const p = Math.max(left(at), right(at)), stops = [...document.querySelectorAll('.mag-stops a')];
+    const now = p === 1 || p === N || left(at) === N ? null : stops.filter((a) => +a.dataset.page <= p).at(-1);
+    stops.forEach((a) => (a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    for (const s of [at + 1, at - 1, at + 2]) if (s >= 0 && s <= last()) { load(left(s)); load(right(s)); }
+  }
+
+  // t runs from 0 (sheet lying on the right) to 1 (sheet lying on the left).
+  function pose(t) {
+    const { lo, hi } = flip;
+    flip.t = t;
+    const lift = Math.sin(Math.PI * t), bend = 38 * lift;
+    let angle = -180 * t + bend;
+    strips.forEach(({ s, fs, bs }, i) => {
+      const step = i ? (-2 * bend) / (STRIPS - 1) : angle;
+      if (i) angle += step;
+      s.style.transform = `${i ? `translateX(${W / STRIPS}px) ` : ''}rotateY(${step}deg)`;
+      const edgeOn = Math.sin((-angle * Math.PI) / 180);
+      fs.style.opacity = Math.max(0, edgeOn) * .42;
+      bs.style.opacity = Math.max(0, edgeOn) * .26;
+    });
+    book.style.setProperty('--sr', t < .5 ? lift * .55 : (1 - t) * 1.1);
+    book.style.setProperty('--sl', t > .5 ? lift * .55 : t * 1.1);
+    place(shift(lo) + (shift(hi) - shift(lo)) * t, lo + (hi - lo) * t);
+  }
+  function begin(to) {
+    const lo = Math.min(at, to), hi = Math.max(at, to), front = right(lo), back = left(hi), w = W / STRIPS;
+    flip = { from: at, to, lo, hi, t: to > at ? 0 : 1 };
+    strips.forEach(({ s, f, b }, i) => {
+      s.style.width = f.style.width = b.style.width = `${w + .6}px`;
+      f.style.backgroundImage = `url("${src(front)}")`;
+      b.style.backgroundImage = back ? `url("${src(back)}")` : 'none';
+      f.style.backgroundSize = b.style.backgroundSize = `${W}px ${H}px`;
+      f.style.backgroundPosition = `${-i * w}px 0`;
+      b.style.backgroundPosition = `${-(W - (i + 1) * w) + .6}px 0`;
+    });
+    pose(flip.t); leaf.hidden = false;
+    setSide(sideL, left(lo)); setSide(sideR, right(hi));
+  }
+  function settle(done, ms = 900) {
+    const goal = (flip.to > flip.from) === done ? 1 : 0, from = flip.t, t0 = performance.now();
+    const time = Math.max(180, ms * Math.abs(goal - from));
+    const tick = (now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / time));
+      pose(from + (goal - from) * (from === 0 || from === 1 ? (k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2) : 1 - (1 - k) ** 2));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else { if (done) commit(flip.to); rest(); }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function commit(s) {
+    at = s;
+    try { history.replaceState(null, '', `#p${firstPage(at)}`); } catch {}
+  }
+  function finish() { // stop whatever is moving, landing where it was headed
+    cancelAnimationFrame(raf);
+    if (flip) { if (!flip.drag) at = flip.to; rest(); }
+  }
+  let ticket = 0;
+  async function go(to) {
+    finish();
+    to = Math.max(0, Math.min(last(), to));
+    if (to === at) return;
+    const mine = ++ticket;
+    await Promise.race([Promise.all([left(at), right(at), left(to), right(to)].map(load)), new Promise((r) => setTimeout(r, 2500))]);
+    if (mine !== ticket) return;
+    if (calm.matches) { commit(to); rest(); return; }
+    begin(to); settle(true);
+  }
+
+  function size() {
+    const page = firstPage(at), full = document.fullscreenElement === reader;
+    const room = stage.clientWidth, tall = full ? stage.clientHeight - 60 : Math.max(420, Math.min(innerHeight - 170, 860));
+    const was = single;
+    finish();
+    const p = was === single ? page : firstPage(at);
+    single = room < 700;
+    W = Math.floor(Math.min(single ? room - 36 : (room - 90) / 2, (tall * 612) / 792));
+    H = Math.round((W * 792) / 612);
+    book.style.width = `${2 * W}px`; book.style.height = `${H}px`;
+    stage.style.perspective = `${W * 7}px`;
+    reader.classList.toggle('single', single);
+    at = spotOf(p); rest();
+  }
+
+  // Turning by hand
+  let grab = null, dragged = false;
+  stage.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (e.button || !e.isPrimary) return;
+    grab = { x: e.clientX, y: e.clientY, id: e.pointerId, time: e.timeStamp };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const dx = e.clientX - grab.x;
+    if (!grab.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - grab.y)) return;
+      finish(); ticket++;
+      const to = at + (dx < 0 ? 1 : -1);
+      if (to < 0 || to > last() || calm.matches) { grab.flick = to; dragged = true; if (to < 0 || to > last()) grab = null; else grab.on = true; return; }
+      begin(to); flip.drag = true; grab.on = dragged = true;
+      stage.setPointerCapture(e.pointerId); stage.classList.add('held');
+    }
+    if (!flip) return;
+    const pull = Math.max(0, flip.to > flip.from ? -dx : dx) * (single ? 1.7 : 1);
+    const turned = Math.acos(Math.max(-1, 1 - pull / W)) / Math.PI;
+    pose(flip.to > flip.from ? turned : 1 - turned);
+  });
+  const drop = (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const g = grab; grab = null; stage.classList.remove('held');
+    if (!g.on) return;
+    if (!flip) { if (e.type === 'pointerup') go(g.flick); return; }
+    const moved = Math.abs(e.clientX - g.x), quick = moved > 24 && moved / (e.timeStamp - g.time) > .35;
+    const progress = flip.to > flip.from ? flip.t : 1 - flip.t;
+    flip.drag = false;
+    const done = e.type === 'pointerup' && (progress > .42 || quick);
+    if (!done) flip.back = true;
+    settle(done, 700);
+    if (!done) flip.drag = true;
+  };
+  stage.addEventListener('pointerup', drop);
+  stage.addEventListener('pointercancel', drop);
+  stage.addEventListener('click', (e) => {
+    if (dragged) { e.preventDefault(); dragged = false; return; }
+    if (e.target.closest('a')) return;
+    const b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width;
+    go((flip ? flip.to : at) + (x > (single ? .35 : .5) ? 1 : -1));
+  });
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Buttons, keys, addresses
+  const zoom = $('.zoom', reader), pan = $('.zoom-pan', zoom), sheet = $('.zoom-pages', zoom);
+  let scale = 1;
+  const wide = () => Math.max(pan.clientWidth * (single ? 1 : .5), 320);
+  function rescale(to) {
+    const fx = (pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth, fy = (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight;
+    scale = Math.max(1, Math.min(4, to));
+    sheet.style.setProperty('--w', `${wide() * scale}px`);
+    pan.scrollLeft = fx * pan.scrollWidth - pan.clientWidth / 2; pan.scrollTop = fy * pan.scrollHeight - pan.clientHeight / 2;
+    $('[data-zoom=out]', zoom).disabled = scale <= 1; $('[data-zoom=in]', zoom).disabled = scale >= 4;
+  }
+  function openZoom() {
+    finish();
+    sheet.replaceChildren(...[left(at), right(at)].filter(Boolean).map((p) => {
+      const i = new Image(); i.src = `${base}${String(p).padStart(2, '0')}-large.webp`; i.alt = names[p - 1]; i.width = 1800; i.height = 2329; i.draggable = false; return i;
+    }));
+    zoom.showModal(); rescale(single ? 2 : 1.4);
+    pan.scrollTop = 0; pan.scrollLeft = single ? 0 : (pan.scrollWidth - pan.clientWidth) / 2;
+  }
+  let hold = null;
+  pan.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) { hold = { x: e.clientX + pan.scrollLeft, y: e.clientY + pan.scrollTop }; pan.setPointerCapture(e.pointerId); } });
+  pan.addEventListener('pointermove', (e) => { if (hold) { pan.scrollLeft = hold.x - e.clientX; pan.scrollTop = hold.y - e.clientY; } });
+  for (const n of ['pointerup', 'pointercancel']) pan.addEventListener(n, () => { hold = null; });
+  zoom.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-zoom]')?.dataset.zoom;
+    if (k === 'close') zoom.close(); else if (k) rescale(scale * (k === 'in' ? 1.35 : 1 / 1.35));
+  });
+
+  const next = (d) => go((flip ? flip.to : at) + d);
+  const full = $('[data-go=full]', reader);
+  full.hidden = !document.fullscreenEnabled;
+  reader.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-go]')?.dataset.go;
+    if (k === 'prev') next(-1);
+    if (k === 'next') next(1);
+    if (k === 'zoom') openZoom();
+    if (k === 'full') (document.fullscreenElement ? document.exitFullscreen() : reader.requestFullscreen()).catch(() => { full.hidden = true; });
+  });
+  document.addEventListener('fullscreenchange', () => { full.lastElementChild.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; size(); });
+  document.addEventListener('keydown', (e) => {
+    if (zoom.open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, .strip-scroll')) return;
+    const act = { ArrowRight: () => next(1), ArrowLeft: () => next(-1) }[e.key]
+      ?? (document.activeElement === stage ? { Home: () => go(0), End: () => go(last()) }[e.key] : null);
+    if (act) { e.preventDefault(); act(); }
+  });
+  const jump = (hash) => { const p = +/^#p(\d+)$/.exec(hash)?.[1]; if (p >= 1 && p <= N) { go(spotOf(p)); return true; } };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href^="#p"]');
+    if (!a || e.defaultPrevented || !jump(a.getAttribute('href'))) return;
+    e.preventDefault();
+    if (a.closest('.mag-stops')) reader.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  addEventListener('hashchange', () => jump(location.hash));
+  let seen = 0;
+  new ResizeObserver(() => { if (stage.clientWidth !== seen) { seen = stage.clientWidth; size(); } }).observe(stage);
+  size(); seen = stage.clientWidth;
+  const start = +/^#p(\d+)$/.exec(location.hash)?.[1];
+  if (start >= 1 && start <= N) { at = spotOf(start); rest(); }
+}
+</script>

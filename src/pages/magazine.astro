@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import Reader from '../components/Reader.astro';
+import { magazine as m, link } from '../lib/site.js';
+---
+<Base title={`${m.title}, the magazine`} description={`${m.tagline}. ${m.text}`}>
+  <Sign slot="header" title={m.title} text={m.tagline} bullet={{ letter: 'M', color: '#0B6B70', ink: '#FFFFFF' }} />
+  <div class="mag-top">
+    <p>{m.text}</p>
+    <div><a class="button" href={link(m.pdf)} download>{m.pdfLabel}</a><span>{m.pdfNote}</span></div>
+  </div>
+  <Reader />
+</Base>

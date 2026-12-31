@@ -1,9 +1,11 @@
 import { parse } from 'yaml';
 import raw from '../data/site.yaml?raw';
 import courseRaw from '../data/course.yaml?raw';
+import magazineRaw from '../data/magazine.yaml?raw';
 
 export const site = parse(raw);
 export const course = parse(courseRaw);
+export const magazine = parse(magazineRaw);
 
 export const lines = {
   W: { name: 'Writing', color: '#E4382F', light: '#FF9C94', ink: '#FFFFFF', href: '/writing' },

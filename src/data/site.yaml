@@ -23,6 +23,7 @@ links:
   - { label: Projects, letter: P, color: "#1D4FB5", href: /projects }
   - { label: Reading, letter: R, color: "#12924A", href: /reading }
   - { label: Teaching, letter: T, color: "#F6C500", ink: "#111111", href: /teaching }
+  - { label: 2026 Magazine, letter: M, color: "#0B6B70", href: /magazine }
   - { label: Date Me Doc, letter: D, color: "#8A4FA8", href: /date-me }
   - { label: Substack, color: "#E4382F", href: "https://educationofaformerlywanderingman.substack.com" }
   - { label: The Lifetime Shelf, color: "#12924A", href: "https://lifetimeshelf.com" }
@@ -48,7 +49,7 @@ status:
   - { name: Great Books, color: "#F07A1A", shape: diamond, status: boarding, href: /great-books }
   - { name: Substack, color: "#E4382F", status: good, href: /writing }
   - { name: Lifetime Shelf, color: "#12924A", status: good, href: "https://lifetimeshelf.com" }
-  - { name: Magazine, color: "#0B6B70", status: planned, label: Planned by December 31st }
+  - { name: Magazine, color: "#0B6B70", status: good, href: /magazine }
   - { name: Date Me Doc, color: "#8A4FA8", status: planned, href: /date-me }
 statusNote: Date Me Doc is under construction. Thank you for your patience.
 
@@ -97,6 +98,17 @@ items:
     href: https://lifetimeshelf.com
     art: shelf
     colors: ["#1D4FB5", "#12924A"]
+
+  - line: P
+    title: formerly wandering
+    kind: Magazine
+    year: 2026
+    summary: This year, instead of a Christmas letter, I prepared a 28 page magazine summarizing the highlights of my year.
+    excerpt: My 2026, for my friends.
+    cta: Open the magazine
+    href: /magazine
+    image: wandering-cover.jpg
+    alt: The cover of formerly wandering, with Matthew on a clifftop and stamps showing the stories inside
 
   - line: T
     title: Why I Love Airline Deregulation (With A Twist Ending)

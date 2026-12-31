@@ -1,0 +1,43 @@
+# The magazine page and its panel on the homepage.
+# The pages are pictures in public/images/magazine: 01.webp (small) and 01-large.webp
+# (for big screens and zooming), numbered from the front cover.
+title: formerly wandering
+kicker: The magazine · 2026
+tagline: My 2026, for my friends
+text: This year, instead of a Christmas letter, I prepared a 28 page magazine summarizing the highlights of my year.
+pdf: /files/formerly-wandering-2026.pdf
+pdfLabel: Download the PDF
+pdfNote: 28 pages, 19 MB
+pages: 28
+
+# Stops under the reader. page counts from the front cover, so page 2 of the
+# magazine is 4 here. label is the number printed in the magazine.
+contents:
+  - { title: Letter from the Editor, page: 2, color: "#C41E1E" }
+  - { title: The View from Halfway Through, page: 4, label: 2, color: "#8A4B14" }
+  - { title: What I Read in 2026, page: 7, label: 5, color: "#8A4B14" }
+  - { title: A Story You Already Know, page: 8, label: 6, color: "#A01A5B" }
+  - { title: Wolf at the Door, page: 10, label: 8, color: "#111111" }
+  - { title: I Am a Grown Adult, page: 13, label: 11, color: "#1C2F5C" }
+  - { title: I Did Not See Nessie, page: 14, label: 12, color: "#1D5E78" }
+  - { title: A Traveler from an Antique Land, page: 20, label: 18, color: "#111111" }
+  - { title: The Year in Parties, page: 22, label: 20, color: "#A6123C" }
+  - { title: The Year in Plays, page: 24, label: 22, color: "#B5121B" }
+  - { title: "Washington, D.C.", page: 25, label: 23, color: "#1F4E93" }
+  - { title: Official Transcript, page: 26, label: 24, color: "#1F4A3A" }
+
+# Clickable areas on the pages. box is left, top, width, height in percent.
+links:
+  - { page: 3, to: 4, label: The view from halfway through, box: [6, 14.5, 46, 5.6] }
+  - { page: 3, to: 7, label: What I read in 2026, box: [6, 20.5, 46, 5.6] }
+  - { page: 3, to: 8, label: A story you already know, box: [6, 26.6, 46, 5.6] }
+  - { page: 3, to: 10, label: Wolf at the door, box: [6, 32.7, 46, 5.6] }
+  - { page: 3, to: 13, label: I am a grown adult, box: [6, 38.8, 46, 9] }
+  - { page: 3, to: 14, label: I did not see Nessie, box: [6, 48.8, 46, 7] }
+  - { page: 3, to: 20, label: A traveler from an antique land, box: [6, 56.6, 46, 5.4] }
+  - { page: 3, to: 22, label: The year in parties, box: [6, 62.6, 46, 7] }
+  - { page: 3, to: 24, label: The year in plays, box: [6, 70.4, 46, 5.4] }
+  - { page: 3, to: 25, label: "Washington, D.C.", box: [6, 76.4, 46, 5.4] }
+  - { page: 3, to: 26, label: Official transcript, box: [6, 82.4, 46, 5.4] }
+  - { page: 9, href: "https://lifetimeshelf.com", label: Visit The Lifetime Shelf, box: [54, 84, 44, 14] }
+  - { page: 27, href: /great-books, label: See the Great Books Course, box: [4, 32, 90, 62] }

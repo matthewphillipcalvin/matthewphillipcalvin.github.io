@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Bullet from '../components/Bullet.astro';
 import Lines from '../components/Lines.astro';
+import MagazinePanel from '../components/MagazinePanel.astro';
 import { site, lines, link } from '../lib/site.js';
 import { essays } from '../lib/essays.js';
 
@@ -50,6 +51,8 @@ const x = site.express;
       <p>{site.statusNote}</p>
     </section>
   </div>
+
+  <MagazinePanel />
 
   <Lines items={items} />
 </Base>
