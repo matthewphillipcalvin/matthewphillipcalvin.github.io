@@ -1,0 +1,78 @@
+# The book games page (/book-games) and its panel on the homepage.
+#
+# TO OPEN A GAME: change its "open: no" to "open: yes" and commit.
+# Everything else (the count, the next date, the homepage) updates by itself.
+#
+# Games are listed in course order. date is the planned opening day.
+title: Six books, six games
+text: One for every book in the Great Books Course.
+textOpening: A new one opens each day, January 1 to 6.   # dropped once all six are open
+
+games:
+  - week: 1
+    open: yes
+    date: 2027-01-01
+    book: The Stranger
+    by: Albert Camus
+    color: "#E4382F"
+    game: Meursault’s fun beach day
+    text: It’s a beautiful Sunday by the sea! Fill up all his needs, make some friends, and help Meursault look for meaning!
+    file: fun-beach-day
+    alt: Meursault and Marie on a cartoon beach, with a parasol and a rubber duck
+
+  - week: 2
+    open: no
+    date: 2027-01-05
+    book: The Epic of Gilgamesh
+    by: Stephen Mitchell’s version
+    color: "#8A4FA8"
+    game: Uruk Fighter
+    text: You’re Gilgamesh, king of Uruk, and nobody can beat you.
+    file: uruk-fighter
+    alt: Gilgamesh and Enkidu squaring up in front of a glowing doorway
+
+  - week: 3
+    open: no
+    date: 2027-01-03
+    book: On Liberty
+    by: John Stuart Mill
+    color: "#1D4FB5"
+    game: Whack-a-Heretic
+    text: Roll up! The Public is fed up with people who have unusual opinions. Take the mallet.
+    file: whack-a-heretic
+    alt: "Moles popping out of holes at a fairground stall. One says: The Moon is made of cheese."
+
+  - week: 4
+    open: no
+    date: 2027-01-06
+    book: Mrs. Dalloway
+    by: Virginia Woolf
+    color: "#F6C500"
+    ink: "#111111"
+    game: Clarissa’s choice
+    text: Bourton, the early 1890s. You’re Clarissa Parry, it’s the end of the summer, and three people are in love with you. You have six days to choose.
+    file: clarissas-choice
+    alt: A country house at night, seen from the terrace, with flowers in stone urns
+
+  - week: 5
+    open: no
+    date: 2027-01-04
+    book: A Discourse on the Method
+    by: René Descartes
+    color: "#12924A"
+    game: I doubt it!
+    text: You’re René Descartes, and you’re on trial for refusing to believe in the World. The prosecution has three witnesses, and they’re all completely certain.
+    file: i-doubt-it
+    alt: René Descartes standing trial in a crowded purple courtroom
+
+  - week: 6
+    open: no
+    date: 2027-01-02
+    book: Macbeth
+    by: William Shakespeare
+    color: "#F07A1A"
+    ink: "#111111"
+    game: Out, damned spot
+    text: A hand-washing simulator. You are Lady Macbeth. There has been a small incident with the King.
+    file: out-damned-spot
+    alt: Two bloodstained hands over a copper basin, under a moonlit window

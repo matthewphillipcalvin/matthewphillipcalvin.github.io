@@ -13,6 +13,10 @@ to connect GitHub to Claude, or give the Claude GitHub App access to this reposi
 - `src/data/site.yaml`: projects, stories, talks, reading lists, links, status board,
   email, essay settings. Most edits happen here.
 - `src/data/course.yaml`: the Great Books Course page.
+- `src/data/games.yaml`: the book games page (`/book-games`) and its homepage panel. To
+  open a game, change its `open: no` to `open: yes`. Only do this when Matthew says so,
+  whatever the date. The games are in `public/games`, their pictures in
+  `public/images/games`.
 - `src/data/date-me.md`: the Date Me Doc. The page shows "under construction" until
   this has text.
 - `src/stories/*.md`: the full text of his fiction.

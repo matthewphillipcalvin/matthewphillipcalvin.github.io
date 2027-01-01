@@ -1,0 +1,5 @@
+---
+// A closed shop shutter with the opening date, for a game that is still locked.
+const { game } = Astro.props;
+---
+<span class="shutter" style={`--c:${game.color}`}><span class="plate"><span>Opens</span><b>{game.short}</b></span></span>

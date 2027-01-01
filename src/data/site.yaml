@@ -18,6 +18,7 @@ substack: https://educationofaformerlywanderingman.substack.com
 # stripe in "color". shape: circle or diamond.
 links:
   - { label: Great Books Course, letter: G, color: "#F07A1A", ink: "#111111", shape: diamond, href: /great-books }
+  - { label: Book Games, letter: B, color: "#B5336F", href: /book-games }
   - { label: Writing, letter: W, color: "#E4382F", href: /writing }
   - { label: Fiction, letter: F, color: "#E4382F", href: /fiction }
   - { label: Projects, letter: P, color: "#1D4FB5", href: /projects }
@@ -47,6 +48,7 @@ express:
 # words for that status, and an entry without href is shown without a link.
 status:
   - { name: Great Books, color: "#F07A1A", shape: diamond, status: boarding, href: /great-books }
+  - { name: Book Games, color: "#B5336F", status: boarding, href: /book-games }   # shows how many are open
   - { name: Substack, color: "#E4382F", status: good, href: /writing }
   - { name: Lifetime Shelf, color: "#12924A", status: good, href: "https://lifetimeshelf.com" }
   - { name: Magazine, color: "#0B6B70", status: good, href: /magazine }

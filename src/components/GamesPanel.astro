@@ -1,0 +1,26 @@
+---
+// The book games' panel on the homepage.
+import Bullet from './Bullet.astro';
+import Shutter from './Shutter.astro';
+import { link } from '../lib/site.js';
+import { games, newest, title, text } from '../lib/games.js';
+---
+<section class="arcade" aria-labelledby="arcade-heading">
+  <div class="arcade-top">
+    <div>
+      <span class="kicker"><Bullet letter="B" color="#FFFFFF" ink="#B5336F" size={34} />{newest ? `Just opened: ${newest.book}` : 'Book games'}</span>
+      <h2 id="arcade-heading">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="button light" href={link('/book-games')}>See all six →</a>
+  </div>
+  <ul class="arcade-row">
+    {games.map((g) => (
+      <li>
+        {g.open
+          ? <a href={link(g.href)}><span class="game-pic"><img src={link(g.image)} alt="" loading="lazy" /></span><span class="label">{g.book}<small>{g.game}</small></span></a>
+          : <div><Shutter game={g} /><span class="label">{g.book}</span></div>}
+      </li>
+    ))}
+  </ul>
+</section>

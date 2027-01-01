@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import Bullet from '../components/Bullet.astro';
+import Shutter from '../components/Shutter.astro';
+import { link } from '../lib/site.js';
+import { games, newest, title, text, progress } from '../lib/games.js';
+---
+<Base title={title} description={text}>
+  <Sign slot="header" title={title} text={text} bullet={{ letter: 'B', color: '#B5336F' }} />
+  <div class="band games-band"><h2>In course order</h2><p>{progress}</p></div>
+  <ul class="games">
+    {games.map((g) => (
+      <li class:list={['game', { locked: !g.open }]}>
+        {g.open
+          ? <a class="game-pic" href={link(g.href)} tabindex="-1"><img src={link(g.image)} alt={g.alt} />{g === newest && <span class="new">Just opened</span>}</a>
+          : <Shutter game={g} />}
+        <div class="game-info">
+          <span class="game-week"><Bullet letter={g.week} color={g.color} ink={g.ink} />Week {g.week}</span>
+          <h3>{g.book}</h3>
+          <p class="by">{g.by}</p>
+          {g.open && <p class="game-name">{g.game}</p>}
+          {g.open && <p>{g.text}</p>}
+          {g.open
+            ? <a class="button" href={link(g.href)} aria-label={`Play ${g.game}`}>Play →</a>
+            : <p class="soon">Game opens {g.long}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <section class="last-call games-course">
+    <div><h2>Now read the books.</h2><p>Six weeks, six books read in full. Tuesdays 7–9pm in Manhattan, January 19 to March 2.</p></div>
+    <a class="button" href={link('/great-books')}>See the course →</a>
+  </section>
+</Base>

@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bullet from '../components/Bullet.astro';
+import GamesPanel from '../components/GamesPanel.astro';
 import Lines from '../components/Lines.astro';
 import MagazinePanel from '../components/MagazinePanel.astro';
 import { site, lines, link } from '../lib/site.js';
 import { essays } from '../lib/essays.js';
+import { games, openCount } from '../lib/games.js';
 
 const recent = essays.filter((e) => e.home !== false).slice(0, site.homeEssays);
 // Course and first project lead, then the newest writing, then everything else.
@@ -44,13 +46,15 @@ const x = site.express;
           <li>
             <Bullet color={s.color} shape={s.shape} size={26} />
             {s.href ? <a href={link(s.href)}>{s.name}</a> : <span class="stop-name">{s.name}</span>}
-            <span class={`status ${s.status}`}>{s.label ?? statuses[s.status]}</span>
+            <span class={`status ${s.status}`}>{s.label ?? (s.href === '/book-games' ? `${openCount} of ${games.length} open` : statuses[s.status])}</span>
           </li>
         ))}
       </ul>
       <p>{site.statusNote}</p>
     </section>
   </div>
+
+  <GamesPanel />
 
   <MagazinePanel />
 

@@ -337,3 +337,51 @@ footer { margin-top: 80px; background: linear-gradient(#E2DED2 1px, transparent 
   .where { min-width: 0; flex: 1; font-size: 16px; }
   .tools { margin: 0; width: 100%; justify-content: center; }
 }
+
+/* Book games: page */
+.games-band { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; margin-top: 48px; }
+.games-band h2 { font-size: inherit; }
+.games-band p { font-size: 17px; color: #D6D6D6; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 24px; margin-top: 28px; }
+.game { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--edge); border-radius: 4px; overflow: hidden; }
+.game-pic { position: relative; display: block; aspect-ratio: 8 / 5; overflow: hidden; }
+.game-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.new { position: absolute; left: 14px; top: 14px; background: #F6C500; color: #111111; font-weight: 700; font-size: 15px; padding: 5px 10px; border-radius: 2px; }
+.game-info { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; }
+.game-week { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #555555; }
+.game h3 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.game .by { color: #555555; margin-top: -4px; }
+.game-name { font-size: 19px; font-weight: 700; line-height: 1.3; margin-top: 4px; }
+.game .button { margin-top: auto; min-height: 48px; font-size: 17px; }
+.game .soon { margin-top: auto; min-height: 48px; display: flex; align-items: center; font-weight: 700; font-size: 17px; }
+
+/* A closed shop shutter, painted in the week's colour */
+.shutter { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 8 / 5; border-top: 14px solid #2A2A2A; border-bottom: 16px solid #2A2A2A; background: repeating-linear-gradient(rgba(255, 255, 255, .2) 0 3px, transparent 3px 19px, rgba(17, 17, 17, .38) 19px 22px), var(--c); }
+.shutter::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 64px; height: 14px; margin-left: -32px; border-radius: 3px; background: #BDBDBD; }
+.plate { display: block; background: #111111; color: #FFFFFF; padding: 10px 26px 16px; text-align: center; box-shadow: 0 5px 0 rgba(17, 17, 17, .35); }
+.plate::before { content: ""; display: block; height: 3px; background: #FFFFFF; margin: 0 -14px 10px; }
+.plate > span { display: block; font-size: 16px; font-weight: 700; }
+.locked .shutter { flex: 1 0 auto; }
+.locked .game-info { flex: none; }
+.games-course { margin-top: 64px; }
+.plate b { display: block; font-size: 46px; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; white-space: nowrap; }
+
+/* Book games: homepage panel */
+.arcade { margin-top: 28px; }
+.arcade-top { background: #B5336F; color: #FFFFFF; border-radius: 4px 4px 0 0; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+.arcade-top > div { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.arcade h2 { font-weight: 800; font-size: clamp(38px, 6vw, 56px); line-height: 1; letter-spacing: -.02em; }
+.arcade-top p { font-size: 18px; max-width: 620px; }
+.arcade-top .button { align-self: flex-end; }
+.arcade-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-top: 0; border-radius: 0 0 4px 4px; overflow: hidden; }
+.arcade-row li { background: #FFFFFF; }
+.arcade-row a, .arcade-row li > div { display: block; }
+.arcade-row .label { display: block; padding: 12px 12px 14px; font-weight: 700; font-size: 16px; line-height: 1.25; }
+.arcade-row .label small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: #555555; }
+.arcade-row .shutter { border-top-width: 7px; border-bottom-width: 8px; }
+.arcade-row .shutter::after { width: 36px; height: 8px; margin-left: -18px; bottom: -5px; }
+.arcade-row .plate { padding: 6px 12px 8px; }
+.arcade-row .plate::before { margin: 0 -6px 5px; height: 2px; }
+.arcade-row .plate b { font-size: 24px; }
+@media (max-width: 900px) { .arcade-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .games-band { margin-top: 28px; } .games { gap: 18px; margin-top: 18px; } .arcade { margin-top: 18px; } .arcade-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .arcade-top .button { align-self: flex-start; } }

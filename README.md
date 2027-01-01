@@ -8,6 +8,7 @@ A static site built with Astro.
 | --- | --- |
 | Projects, stories, reading lists, links, status board, email | `src/data/site.yaml` |
 | The Great Books Course page | `src/data/course.yaml` |
+| The book games page, and which games are open | `src/data/games.yaml` |
 | The brochure and supplement PDFs | replace the files in `public/files`, keeping their names |
 | The Date Me Doc | `src/data/date-me.md` |
 | Colours and layout | `src/styles/global.css` |
@@ -26,6 +27,13 @@ It then appears on the homepage, the strip map and its line's page.
 
 If something is mistyped, the build stops and the live site stays as it was.
 The Actions tab on GitHub shows what went wrong.
+
+## Open a book game
+
+1. Open `src/data/games.yaml`, click the pencil, and find the book.
+2. Change `open: no` to `open: yes` and click "Commit changes".
+
+The games page and the homepage update a minute or two later.
 
 ## Add a story
 
